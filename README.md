@@ -1,44 +1,120 @@
-# EX No.5.1.DESIGN THE 3D MODEL AS PROVIDED AND CONVERT TO ORTHOGRAPHIC VIEW
-## DATE:
+# Experiment 5.1: 3D Modeling and Orthographic Projection
 
-## AIM: 
-To create orthographic view of given 3D model
+## Aim
 
-## REQUIREMENTS: 
-1. Autodesk fusion 360
-2. Windows 10
-3. 16 GB of RAM (integrated graphics recommend 1 GB or more)
-4. 2.5 Mbps or faster download; 500 Kbps or faster upload 
+To design a 3D mechanical component based on the given engineering drawing and convert it into a 2D orthographic projection sheet with proper views and dimensions.
 
-## PROCEDURE:
+## Requirements
 
-### STEP-1:
-Open Fusion 360 and select file and click new file
+- Autodesk Fusion 360
+- Windows 11
 
-### STEP-2:
-Select sketch option and choose create sketch
+## Procedure
 
-### STEP-3: 
-1. Create the sketch using circle, line, trim operations as shown in figure
-2. Apply finish sketch 
+### 1. Base Flange Extrusion
 
-### STEP-4:
- Use the extrude option to convert the 2D to 3D.
+Open **Extrude** (**SOLID → CREATE → Extrude**) and select one profile. Set **Start** to *Profile Plane*, **Direction** to *One Side*, **Extent Type** to *Distance* at **15 mm**, and **Operation** to *New Body*.
 
-### STEP-5:
-Switch to drawing mode from design mode 
-          
-### STEP-6:
-1. Select the base view and position the model to project from base view 
-2. Select the projected view to generate orthographic projections
+![Base flange extrusion set to 15 mm](screenshots/page-01-01.png)
 
-## INPUT
-![image](https://user-images.githubusercontent.com/113594316/199408705-ed302b2a-90c3-41c0-9cc4-791a93366e2a.png)
+### 2. Raised Central Boss
 
-## OUTPUT
+Create a sketch and use **Extrude** to build the raised central boss on top of the 15 mm base.
 
+### 3. Layout Sketch, Dimensions, and Constraints
 
-## RESULT:
-Thus, the given 3D model is converted into orthographic view.
+Enter **SKETCH** mode and add lines, circles, geometric constraints, and dimensions (**Ø20.00**, **45.00**, and **25**).
 
+### 4. Side Cut on Central Boss
 
+Select **Sketch4** (one profile) and run **Extrude** with **Start: Profile Plane**, **Direction: One Side**, **Extent Type: Distance** at **25 mm**, and **Operation: Cut**.
+
+![Layout sketch and side cut screenshots](screenshots/page-02-01.png)
+
+![Layout sketch and side cut screenshots](screenshots/page-02-02.png)
+
+### 5. Two Boss Holes
+
+Select **Sketch5** (two profiles, **Min Distance: 88.00 mm**) and run **Extrude** with **Start: Profile Plane**, **Direction: One Side**, **Extent Type: Distance** at **-30.00 mm**, and **Operation: Cut**.
+
+### 6. Four Counterbore / Spotface Seats
+
+Select **Sketch6** (four profiles) and run **Extrude** with **Start: Profile Plane**, **Direction: One Side**, **Extent Type: Distance** at **2.00 mm** (**-2.00 on canvas**), and **Operation: Cut**.
+
+![Boss holes and counterbore seat screenshots](screenshots/page-03-01.png)
+
+![Boss holes and counterbore seat screenshots](screenshots/page-03-02.png)
+
+### 7. Four Deep Fastener Holes
+
+Select the four hole profiles and run **Extrude** with **Start: Profile Plane**, **Direction: One Side**, **Extent Type: Distance** at **-20.00 mm** (**20.00 mm in panel**), and **Operation: Cut**.
+
+![Counterbore seats and deep fastener hole screenshots](screenshots/page-04-01.png)
+
+![Counterbore seats and deep fastener hole screenshots](screenshots/page-04-02.png)
+
+### 8. Central Bore Cut
+
+Select the central circular profile (one profile) and run **Extrude** with **Start: Profile Plane**, **Direction: One Side**, **Extent Type: Distance** at **-85.00 mm**, and **Operation: Cut**.
+
+### 9. Symmetric Support Gusset / Rib
+
+Select the triangular rib profile (one profile) and run **Extrude** with **Start: Profile Plane**, **Direction: Symmetric**, **Extent Type: Distance** at **4 mm** (**4.00 on canvas**), and **Operation: Join**.
+
+### 10. Fillet Top Boss Faces
+
+Open **Fillet** (**SOLID → MODIFY → Fillet**), select two faces, and set **Radius: 2 mm** (**2.00 mm**), **Radius Type: Constant**, **Tangent Chain: checked**, **Tangency Weight: 1.00**, and **Corner Type: Rolling Ball**.
+
+![Central bore, support rib, and boss fillet screenshots](screenshots/page-05-01.png)
+
+![Central bore, support rib, and boss fillet screenshots](screenshots/page-05-02.png)
+
+### 11. Timeline and Feature Check
+
+Verify the model features and timeline sequence (**Sketch1–Sketch8**).
+
+![Timeline and feature check screenshots](screenshots/page-06-01.png)
+
+![Timeline and feature check screenshots](screenshots/page-06-02.png)
+
+### 12. Inner Circular Body Extrusion
+
+Select one circular profile and run **Extrude** with **Start: Profile Plane**, **Direction: One Side**, **Extent Type: Distance** at **15 mm**, and **Operation: New Body**.
+
+### 13. Offset Construction Plane
+
+Open **Offset Plane** (**CONSTRUCT → Offset Plane**), select the **XY plane** (one selected), and set **Method: Offset**, **Extent: Distance**, and **Distance: 30 mm**.
+
+![Inner circular body and offset plane screenshots](screenshots/page-07-01.png)
+
+![Inner circular body and offset plane screenshots](screenshots/page-07-02.png)
+
+### 14. First Inner Radial Web
+
+Select one inner profile and run **Extrude** with **Start: Profile Plane**, **Direction: One Side**, **Extent Type: Distance** at **5 mm** (**-5.00 on canvas**), and **Operation: Join**.
+
+### 15. Three Radial Bore Ribs
+
+Select three radial profiles and run **Extrude** with **Start: Profile Plane**, **Direction: One Side**, **Extent Type: Distance** at **-5 mm** (**-5.00 on canvas**), and **Operation: Join**.
+
+![Radial web and bore rib screenshots](screenshots/page-08-01.png)
+
+![Radial web and bore rib screenshots](screenshots/page-08-02.png)
+
+### 16. Edge Filleting
+
+Open **Fillet** (**SOLID → MODIFY → Fillet**), select four edges, and set **Radius: 2 mm** (**2.00 mm**), **Radius Type: Constant**, **Tangent Chain: checked**, **Tangency Weight: 1.00**, and **Corner Type: Rolling Ball**.
+
+![Final 3D model screenshots](screenshots/page-09-01.png)
+
+![Final 3D model screenshots](screenshots/page-09-02.png)
+
+## Output
+
+The completed dimensioned 2D orthographic projection sheet:
+
+![Dimensioned orthographic projection drawing](screenshots/page-10-01.png)
+
+## Result
+
+Thus, the 3D solid model of the given mechanical component was created and successfully converted into a dimensioned 2D orthographic projection drawing.
